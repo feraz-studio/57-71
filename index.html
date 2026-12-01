@@ -1701,11 +1701,13 @@
                    en Merriweather (bubbleFont), todos al mismo tamaño. */
                 bubbleFont: "merriweather",
                 logo: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Viadora.svg",
-                logoScale: 1.4,
+                logoScale: 4.2, /* El triple del tamaño anterior (1.4): ~118px de alto. */
                 /* FOTOS DE LAS PROPIEDADES (slider en modo grupo): cada propiedad
                    muestra su foto en el slider al seleccionarla (campo "image").
                    Hoy todas dicen "placeholder" (icono Barbecho en gris). Para poner
                    la foto real de cada hotel, cambia "placeholder" por su URL. */
+                /* Solo propiedades de CDMX: Mezquite (San Miguel de Allende)
+                   se quitó del grupo el 1 dic 2026. */
                 propiedades: [
                     { id: "viadora-xoma", name: "Xoma", type: "text", image: "placeholder" },
                     { id: "viadora-amsterdam", name: "The Amsterdam", type: "text", image: "placeholder" },
@@ -1713,8 +1715,7 @@
                     { id: "viadora-leonora", name: "Leonora", type: "text", image: "placeholder" },
                     { id: "viadora-frida", name: "Frida", type: "text", image: "placeholder" },
                     { id: "viadora-felix", name: "Félix", type: "text", image: "placeholder" },
-                    { id: "viadora-isabella", name: "Isabella", type: "text", image: "placeholder" },
-                    { id: "viadora-mezquite", name: "Mezquite", type: "text", image: "placeholder" }
+                    { id: "viadora-isabella", name: "Isabella", type: "text", image: "placeholder" }
                 ]
             }
         };
