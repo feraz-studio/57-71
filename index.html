@@ -438,7 +438,7 @@
             height: 100%;
             object-fit: cover;
             opacity: 0;
-            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: opacity 0.6s ease;
         }
 
         .slide-img.active {
@@ -1759,6 +1759,8 @@
         let activeHotelData = null;
         let currentHotelSlug = "individual";
         let sliderLoop = null;
+        let visibleSlide = mainImage; // capa del slider que se ve ahora
+        let slideRequestId = 0; // solo el último cambio de foto se aplica
 
         // Estado del pedido individual (en modo grupo cada propiedad tiene el suyo)
         let orderState = newOrderState();
@@ -1776,10 +1778,49 @@
             return imageValue === "placeholder" ? PLACEHOLDER_IMG : imageValue;
         }
 
-        // Precarga las fotos de cada propiedad del grupo (y del slider) para que
-        // no parpadeen al seleccionarlas por primera vez.
+        // Precarga con decodificación: la foto queda descargada Y decodificada
+        // antes de mostrarse, así el cambio no parpadea ni se oscurece.
+        // Devuelve una promesa que se resuelve con true si la foto está lista.
+        const preloadedImages = new Map();
+        function preloadImage(url) {
+            if (!preloadedImages.has(url)) {
+                const im = new Image();
+                const ready = new Promise((resolve) => {
+                    im.onload = () => resolve(true);
+                    im.onerror = () => resolve(false);
+                    im.src = url;
+                    if (im.decode) im.decode().then(() => resolve(true)).catch(() => {});
+                });
+                preloadedImages.set(url, ready);
+            }
+            return preloadedImages.get(url);
+        }
         function preloadImages(urls) {
-            urls.forEach((u) => { const im = new Image(); im.src = u; });
+            urls.forEach(preloadImage);
+        }
+
+        // Cambia la foto del slider con un crossfade sencillo: la foto nueva se
+        // carga en la capa oculta y el cambio solo ocurre cuando ya está lista,
+        // así la foto anterior se queda visible hasta entonces y nunca se ve el
+        // fondo oscuro entre una foto y otra. Si tocas varios hoteles seguidos,
+        // solo se aplica el último cambio.
+        function showSlideImage(url) {
+            if (visibleSlide.src === url) return;
+            const requestId = ++slideRequestId;
+            const hiddenSlide = visibleSlide === mainImage ? altImage : mainImage;
+            preloadImage(url).then(() => {
+                if (requestId !== slideRequestId) return;
+                hiddenSlide.src = url;
+                const show = () => {
+                    if (requestId !== slideRequestId) return;
+                    hiddenSlide.classList.add('active');
+                    visibleSlide.classList.remove('active');
+                    visibleSlide = hiddenSlide;
+                };
+                if (hiddenSlide.complete && hiddenSlide.naturalWidth > 0) show();
+                else if (hiddenSlide.decode) hiddenSlide.decode().then(show).catch(show);
+                else hiddenSlide.onload = show;
+            });
         }
 
         document.addEventListener("DOMContentLoaded", function() {
@@ -1912,17 +1953,7 @@
             });
 
             const propImage = resolveImage(propObj.image);
-            if (mainImage.src !== propImage) {
-                altImage.src = propImage;
-                altImage.classList.add('active');
-                mainImage.classList.remove('active');
-                
-                setTimeout(() => {
-                    mainImage.src = propImage;
-                    mainImage.classList.add('active');
-                    altImage.classList.remove('active');
-                }, 1200);
-            }
+            showSlideImage(propImage);
 
             renderModalidadUI();
             calculateOrder();
