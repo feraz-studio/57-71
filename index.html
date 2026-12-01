@@ -34,7 +34,7 @@
          la mono libre más cercana, como aproximación visual. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
     
 <style>
 /* 1. Eliminamos el cursor real en dispositivos señaladores finos */
@@ -1012,6 +1012,16 @@
             padding: 12px 18px;
         }
 
+        /* Burbujas con el nombre escrito en Merriweather (Viadora): mismo
+           tamaño de letra para todas, con aire arriba y abajo como el resto
+           de los hoteles. */
+        .property-bubble.font-merriweather {
+            font-family: 'Merriweather', Georgia, serif;
+            font-size: 14px;
+            letter-spacing: 0.02em;
+            padding: 12px 20px;
+        }
+
         .property-bubble img {
             filter: brightness(0) !important;
             opacity: 0.7;
@@ -1687,31 +1697,24 @@
                 nombre: "Viadora",
                 esGrupo: true,
                 fullWidthBubbles: false,
-                /* Logo de Viadora pendiente: aún no está en el repo de logos.
-                   Por ahora el slot muestra el logo de Feraz; sustituir por el
-                   logo de Viadora cuando esté disponible. */
-                logo: "https://raw.githubusercontent.com/feraz-studio/57-71/main/Feraz_Forest.svg",
-                logoScale: 1.0,
+                /* Los nombres de los hoteles no son logotipos: van escritos
+                   en Merriweather (bubbleFont), todos al mismo tamaño. */
+                bubbleFont: "merriweather",
+                logo: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Viadora.svg",
+                logoScale: 1.4,
                 /* FOTOS DE LAS PROPIEDADES (slider en modo grupo): cada propiedad
                    muestra su foto en el slider al seleccionarla (campo "image").
                    Hoy todas dicen "placeholder" (icono Barbecho en gris). Para poner
                    la foto real de cada hotel, cambia "placeholder" por su URL. */
-                /* LOGOS DE LAS PROPIEDADES (burbujas del selector): cada hotel
-                   muestra su logotipo en negro (el CSS les aplica brightness(0),
-                   así quedan negros aunque el archivo original sea blanco o de
-                   color, igual que en Vida Lenta). Los .webp de Cleo, Leonora,
-                   Frida, Félix, Isabella y Mezquite los pasa Fernando; mientras
-                   el archivo no exista en el repo de logos, la burbuja muestra
-                   el nombre en texto (ver el onerror del render de burbujas). */
                 propiedades: [
-                    { id: "viadora-xoma", name: "Xoma", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Xoma.png", logoScale: 1.4, image: "placeholder" },
-                    { id: "viadora-amsterdam", name: "The Amsterdam", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_The%20Amsterdam.png", logoScale: 1.4, image: "placeholder" },
-                    { id: "viadora-cleo", name: "Casa Cleo", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_CasaCleo.webp", logoScale: 1.4, image: "placeholder" },
-                    { id: "viadora-leonora", name: "Leonora", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Leonora.webp", logoScale: 1.4, image: "placeholder" },
-                    { id: "viadora-frida", name: "Frida", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Frida.webp", logoScale: 1.4, image: "placeholder" },
-                    { id: "viadora-felix", name: "Félix", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Felix.webp", logoScale: 1.4, image: "placeholder" },
-                    { id: "viadora-isabella", name: "Isabella", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Isabella.webp", logoScale: 1.4, image: "placeholder" },
-                    { id: "viadora-mezquite", name: "Mezquite", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Mezquite.webp", logoScale: 1.4, image: "placeholder" }
+                    { id: "viadora-xoma", name: "Xoma", type: "text", image: "placeholder" },
+                    { id: "viadora-amsterdam", name: "The Amsterdam", type: "text", image: "placeholder" },
+                    { id: "viadora-cleo", name: "Casa Cleo", type: "text", image: "placeholder" },
+                    { id: "viadora-leonora", name: "Leonora", type: "text", image: "placeholder" },
+                    { id: "viadora-frida", name: "Frida", type: "text", image: "placeholder" },
+                    { id: "viadora-felix", name: "Félix", type: "text", image: "placeholder" },
+                    { id: "viadora-isabella", name: "Isabella", type: "text", image: "placeholder" },
+                    { id: "viadora-mezquite", name: "Mezquite", type: "text", image: "placeholder" }
                 ]
             }
         };
@@ -1884,6 +1887,7 @@
 
                         if (p.type === "text") {
                             bubble.innerText = p.name;
+                            if (hotelInfo.bubbleFont === "merriweather") bubble.classList.add('font-merriweather');
                         } else if (p.type === "logo") {
                             const scale = p.logoScale || 1.0;
                             bubble.classList.add('has-logo');
