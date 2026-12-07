@@ -1757,10 +1757,10 @@
                 logo: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Vida-lenta.png",
                 logoScale: 1.0,
                 propiedades: [
+                    { id: "vl-pension", name: "Casa Bosques Pensión", rooms: 10, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Pension.png", logoScale: 1.5, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/casa-bosques.webp" },
+                    { id: "vl-oculto", name: "Hotel Oculto", rooms: 21, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-oculto.png", logoScale: 0.9, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/hotel-oculto.webp" },
                     { id: "vl-parian", name: "Hotel Parián", rooms: 19, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-parian.png", logoScale: 1.6, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/parian.webp" },
                     { id: "vl-dama", name: "Hotel Dama", rooms: 17, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Dama.png", logoScale: 1.4, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/dama.webp" },
-                    { id: "vl-oculto", name: "Hotel Oculto", rooms: 21, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-oculto.png", logoScale: 0.9, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/hotel-oculto.webp" },
-                    { id: "vl-pension", name: "Casa Bosques Pensión", rooms: 10, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Pension.png", logoScale: 1.5, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/casa-bosques.webp" },
                     { id: "vl-levora", name: "Casa Lévora", rooms: 9, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_levora.png", logoScale: 0.8, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/levora.webp" }
                 ]
             },
@@ -1823,7 +1823,7 @@
                 ]
             },
             "namron": {
-                nombre: "Namron",
+                nombre: "Namron Hospitality",
                 esGrupo: true,
                 fullWidthBubbles: false,
                 /* Namron aún no tiene logotipo de grupo en el repositorio:
@@ -1835,6 +1835,28 @@
                     { id: "namron-el-cortes", name: "El Cortés", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_El%20Cortes.png", logoScale: 1.0, image: "placeholder" },
                     { id: "namron-alexander", name: "Alexander", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Alexander.png", logoScale: 0.8, image: "placeholder" },
                     { id: "namron-la-valise", name: "La Valise Mexico City", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_la-valise.png", logoScale: 2.0, image: "placeholder" }
+                ]
+            },
+            "mr-w": {
+                nombre: "Mr. W",
+                esGrupo: true,
+                fullWidthBubbles: false,
+                /* Mr. W aún no tiene logotipo de grupo en el repositorio:
+                   se muestra la marca Feraz (ver la nota en Hamak).
+                   Rodona, Tonalá 127 y Amsterdam Condesa tampoco tienen
+                   logotipo en el repositorio: sus burbujas van en texto.
+                   Las fotos de las propiedades quedan en "placeholder"
+                   hasta que Fernando mande las fotos reales. */
+                logo: "https://raw.githubusercontent.com/feraz-studio/57-71/main/Feraz_Forest.svg",
+                logoScale: 0.64,
+                propiedades: [
+                    { id: "mrw-casa-ofelia", name: "Casa Ofelia", rooms: 23, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Ofelia.png", logoScale: 0.9, image: "placeholder" },
+                    { id: "mrw-casa-tenue", name: "Casa Tenue", rooms: 8, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_casa-tenue.png", logoScale: 1.1, image: "placeholder" },
+                    { id: "mrw-el-alfonsa", name: "El Alfonsa", rooms: 13, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Alfonsa.png", logoScale: 0.8, image: "placeholder" },
+                    { id: "mrw-rodona", name: "Rodona", type: "text", image: "placeholder" },
+                    { id: "mrw-tonala-127", name: "Tonalá 127", type: "text", image: "placeholder" },
+                    { id: "mrw-casa-tokio", name: "Casa Tokio", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Tokio.png", logoScale: 0.8, image: "placeholder" },
+                    { id: "mrw-amsterdam-condesa", name: "Amsterdam Condesa", type: "text", image: "placeholder" }
                 ]
             }
         };
@@ -2435,8 +2457,9 @@
             "casona": { grupo: "Hamak Hotels", slug: "hamak" },
             "sara-y-julieta": { grupo: "Hamak Hotels", slug: "hamak" },
             "orchid-house": { grupo: "Orchid House Hotels", slug: "orchid-house-hotels" },
-            "volga": { grupo: "Namron", slug: "namron" },
-            "el-cortes": { grupo: "Namron", slug: "namron" }
+            "volga": { grupo: "Namron Hospitality", slug: "namron" },
+            "el-cortes": { grupo: "Namron Hospitality", slug: "namron" },
+            "casa-ofelia": { grupo: "Mr. W", slug: "mr-w" }
         };
         function setupGroupCrosslink() {
             const el = document.getElementById('groupCrosslink');
