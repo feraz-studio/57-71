@@ -223,6 +223,15 @@
             border-radius: 0 0 24px 24px;
         }
 
+        /* En la pantalla de éxito el fondo es negro: el pie de página
+           pasa a blanco para que se lea (normalmente es café #3E2723). */
+        body.confirmed .site-footer,
+        body.confirmed .site-footer p,
+        body.confirmed .site-footer .footer-brand,
+        body.confirmed .site-footer a.footer-link {
+            color: #FFFFFF;
+        }
+
         .hero-content {
             position: relative;
             z-index: 2;
@@ -249,7 +258,7 @@
         .hero-title-barbecho {
             font-family: 'ABC Diatype Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
             font-weight: 400;
-            font-size: 40px;
+            font-size: 20px;
             line-height: 1.1;
             text-transform: uppercase;
             letter-spacing: 0.06em;
