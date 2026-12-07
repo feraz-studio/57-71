@@ -10,9 +10,9 @@
     <meta property="og:description" content="Colección de edición limitada para acompañar a sus huéspedes en la última semana del 2026. Descansar antes de volver a empezar.">
     <!-- IMAGEN 5 — PORTADA PARA REDES SOCIALES (og:image)
          Foto que se ve al compartir el enlace en WhatsApp / Instagram.
-         Para activarla, descomenta la línea de abajo y pon la URL de la imagen de portada
-         de Barbecho (recomendado: 1200 x 630 px).
-    <meta property="og:image" content="TU-IMAGEN-PORTADA.jpg"> -->
+         Es hero.webp (la caja completa de Barbecho). Para cambiarla,
+         sustituye la URL de abajo. -->
+    <meta property="og:image" content="https://raw.githubusercontent.com/feraz-studio/57-71/main/hero.webp">
     <meta property="og:type" content="website">
 
     <!-- Favicon -->
@@ -442,6 +442,24 @@
 
         .slide-img.active {
             opacity: 1;
+        }
+
+        /* Leyenda del slider: cambia con la foto (Check-in / Turndown Service).
+           Blanco, HK Grotesk Medium, mismo tamaño que "MODALIDADES" (13px).
+           La sombra suave es para que el blanco se lea sobre las fotos claras. */
+        .slider-caption {
+            position: absolute;
+            right: 16px;
+            bottom: 12px;
+            z-index: 3;
+            font-family: 'HK Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            letter-spacing: 0.02em;
+            color: #FFFFFF;
+            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+            transition: opacity 0.3s ease;
+            pointer-events: none;
         }
 
         .tier-pill {
@@ -1393,8 +1411,8 @@
      MAPA DE IMÁGENES — COLECCIÓN BARBECHO
      Todas las fotos pendientes están marcadas en el código con
      "IMAGEN 1" a "IMAGEN 5". Busca ese texto para encontrarlas.
-     Las fotos 1, 2a-2d, 3a/3b y la 4 ya son reales (6 dic 2026);
-     solo falta la 5, la portada para redes sociales.
+     Las fotos 1, 2a-2d, 3a/3b, la 4 y la 5 ya son reales (6 dic 2026);
+     el mapa de imágenes está completo.
 
      IMAGEN 1   — HERO: foto principal de la colección.
                   Va como fondo en .hero-fold (CSS, sección IMAGEN 1).
@@ -1416,7 +1434,8 @@
                   (CSS, sección IMAGEN 4).
      IMAGEN 5   — PORTADA PARA REDES SOCIALES (og:image): foto que se
                   ve al compartir el enlace en WhatsApp / Instagram.
-                  Está en el <head>, sección IMAGEN 5.
+                  Es hero.webp (la caja completa). Está en el <head>,
+                  sección IMAGEN 5.
      ============================================================ -->
 <div id="cursor-feraz-bocci"></div>
     <div class="page-container">
@@ -1499,6 +1518,7 @@
                         <div class="product-image-slider">
                             <img id="mainImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Colección Barbecho" class="slide-img active" decoding="async">
                             <img id="altImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Colección Barbecho" class="slide-img" decoding="async">
+                            <div class="slider-caption" id="sliderCaption">Check-in</div>
                         </div>
                         
                         <div id="groupBubblesWrapper" class="group-bubbles-wrapper"></div>
@@ -2325,8 +2345,22 @@
             }
         })();
 
+        // Leyenda del slider: la foto de 4 piezas (base larga) es "Check-in" y
+        // la de 2 piezas (base corta) es "Turndown Service". En modo grupo la
+        // foto es del hotel y la leyenda se oculta.
+        function updateSliderCaption() {
+            const cap = document.getElementById('sliderCaption');
+            if (!cap) return;
+            if (isGroupMode) { cap.style.opacity = '0'; return; }
+            const txt = mainImage.classList.contains('active') ? 'Check-in' : 'Turndown Service';
+            if (cap.textContent === txt) { cap.style.opacity = '1'; return; }
+            cap.style.opacity = '0';
+            setTimeout(() => { cap.textContent = txt; cap.style.opacity = '1'; }, 300);
+        }
+
         function startSliderLoop() {
             if (sliderLoop) clearInterval(sliderLoop);
+            updateSliderCaption();
             sliderLoop = setInterval(() => {
                 if (!isGroupMode) {
                     const slides = document.querySelectorAll('.product-image-slider .slide-img');
@@ -2335,6 +2369,7 @@
                     slides[activeIndex].classList.remove('active');
                     activeIndex = (activeIndex + 1) % slides.length;
                     slides[activeIndex].classList.add('active');
+                    updateSliderCaption();
                 }
             }, 6000);
         }
