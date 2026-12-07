@@ -1204,44 +1204,62 @@
             margin-top: 8px;
         }
 
+        /* Combinación de turndown: las dos piezas van apiladas en
+           campos altos para que la descripción se lea completa; abajo,
+           el número de servicios a la izquierda y el precio a la
+           derecha, igual que en el check-in. */
         .combo-row {
             display: flex;
+            flex-direction: column;
             gap: 8px;
-            align-items: center;
             background: rgba(255, 255, 255, 0.55);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.7);
             border-radius: 16px;
-            padding: 10px 12px;
+            padding: 14px;
             margin-bottom: 10px;
         }
         .combo-row select {
-            flex: 1;
-            min-width: 0;
-            background: transparent;
-            border: none;
-            outline: none;
-            font-family: 'HK Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: 13px;
-            color: var(--text-primary);
-        }
-        .combo-row input {
-            width: 62px;
-            flex-shrink: 0;
-            background: transparent;
-            border: none;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
             outline: none;
             font-family: 'HK Grotesk', sans-serif;
             font-weight: 600;
             font-size: 14px;
             color: var(--text-primary);
+            padding: 12px;
+        }
+        .combo-plus {
             text-align: center;
+            color: #999;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .combo-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            padding-top: 10px;
+            margin-top: 2px;
+        }
+        .combo-row input {
+            width: 140px;
+            background: transparent;
+            border: none;
+            outline: none;
+            font-family: 'HK Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-primary);
         }
         .combo-row input::placeholder {
             color: #999;
             font-weight: 500;
+            font-size: 13px;
         }
         .combo-remove {
             flex-shrink: 0;
@@ -1252,7 +1270,7 @@
             line-height: 1;
             color: #999;
             cursor: pointer;
-            padding: 4px 6px;
+            padding: 4px 0 4px 8px;
         }
         .add-combo-btn {
             width: 100%;
@@ -1921,10 +1939,10 @@
            image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/raiz.webp"
            ============================================================ */
         const PIECES = {
-            raiz:   { nombre: "Raíz",   menu: "Raíz (bombón de chocolate 70% cacao, camote y piloncillo)", detalle: "Bombón de chocolate 70% cacao · Camote, piloncillo", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/raiz.webp" },
-            bosque: { nombre: "Bosque", menu: "Bosque (gianduja, chocolate de leche y piñón amarillo)", detalle: "Gianduja · Chocolate de leche, piñón amarillo", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/bosque.webp" },
-            costra: { nombre: "Costra", menu: "Costra (toffee de caramelo salado)", detalle: "Toffee · Caramelo salado", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/costra.webp" },
-            brote:  { nombre: "Brote",  menu: "Brote (sablé de mantequilla y gel de ponche de frutas)", detalle: "Sablé · Mantequilla, gel de ponche de frutas", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/brote.webp" }
+            raiz:   { nombre: "Raíz",   menu: "Raíz - Bombón 70% cacao con camote", detalle: "Bombón de chocolate 70% cacao · Camote, piloncillo", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/raiz.webp" },
+            bosque: { nombre: "Bosque", menu: "Bosque - Gianduja de piñón", detalle: "Gianduja · Chocolate de leche, piñón amarillo", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/bosque.webp" },
+            costra: { nombre: "Costra", menu: "Costra - Toffee de caramelo salado", detalle: "Toffee · Caramelo salado", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/costra.webp" },
+            brote:  { nombre: "Brote",  menu: "Brote - Sablé de ponche de frutas", detalle: "Sablé · Mantequilla, gel de ponche de frutas", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/brote.webp" }
         };
 
         const MODALIDADES = {
@@ -2213,10 +2231,13 @@
 
                 row.innerHTML = `
                     <select data-combo="${i}" data-field="p1" aria-label="Primera pieza">${p1Options}</select>
-                    <span style="color:#999; font-weight:700;">+</span>
+                    <div class="combo-plus">+</div>
                     <select data-combo="${i}" data-field="p2" aria-label="Segunda pieza">${p2Options}</select>
-                    <input type="number" data-combo="${i}" data-field="qty" value="${combo.qty}" placeholder="Serv." min="1" step="1" inputmode="numeric" pattern="[0-9]*" aria-label="Número de servicios">
-                    ${st.turndownCombos.length > 1 ? `<button type="button" class="combo-remove" data-combo="${i}" aria-label="Quitar combinación">×</button>` : ''}
+                    <div class="combo-meta">
+                        <input type="number" data-combo="${i}" data-field="qty" value="${combo.qty}" placeholder="No. de servicios" min="1" step="1" inputmode="numeric" pattern="[0-9]*" aria-label="Número de servicios">
+                        <span class="price-display">$75.00 <span class="unit-label">/ servicio.</span></span>
+                        ${st.turndownCombos.length > 1 ? `<button type="button" class="combo-remove" data-combo="${i}" aria-label="Quitar combinación">×</button>` : ''}
+                    </div>
                 `;
 
                 combosContainer.appendChild(row);
