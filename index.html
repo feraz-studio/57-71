@@ -1207,7 +1207,10 @@
         /* Combinación de turndown: las dos piezas van apiladas en
            campos altos para que la descripción se lea completa; abajo,
            el número de servicios a la izquierda y el precio a la
-           derecha, igual que en el check-in. */
+           derecha, igual que en el check-in. El perímetro de cada
+           tarjeta lleva un tono cálido distinto (--combo-accent, que
+           asigna renderCombos por posición) para distinguir las
+           combinaciones entre sí. */
         .combo-row {
             display: flex;
             flex-direction: column;
@@ -1215,7 +1218,7 @@
             background: rgba(255, 255, 255, 0.55);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.7);
+            border: 2px solid var(--combo-accent, rgba(255, 255, 255, 0.7));
             border-radius: 16px;
             padding: 14px;
             margin-bottom: 10px;
@@ -2217,6 +2220,11 @@
             renderCombos();
         }
 
+        /* Tonos cálidos del perímetro de cada combinación, en orden:
+           guinda, terracota, dorado oscuro, café, ladrillo y avellana.
+           Se repiten en ciclo si hay más combinaciones que tonos. */
+        const COMBO_ACCENTS = ["#7B1E2B", "#BC5837", "#96741A", "#6F4E37", "#9C3D2E", "#8C5A2B"];
+
         function renderCombos() {
             const st = getOrderState();
             combosContainer.innerHTML = '';
@@ -2224,6 +2232,7 @@
             st.turndownCombos.forEach((combo, i) => {
                 const row = document.createElement('div');
                 row.className = 'combo-row';
+                row.style.setProperty('--combo-accent', COMBO_ACCENTS[i % COMBO_ACCENTS.length]);
 
                 const p1Options = Object.entries(PIECES).map(([key, p]) =>
                     `<option value="${key}" ${combo.p1 === key ? 'selected' : ''}>${p.menu}</option>`).join('');
