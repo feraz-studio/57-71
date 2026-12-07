@@ -1002,7 +1002,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 42px;
+            height: 46px;
             padding: 8px 18px;
             border-radius: 30px;
             border: 1.5px solid #D0D0D0;
@@ -1025,8 +1025,16 @@
 
         /* Burbujas con logotipo: más aire arriba y abajo que las de texto,
            para que el logo respire igual que en Vida Lenta. */
+        /* Todas las burbujas miden lo mismo (46px, como las de texto de
+           Viadora): las de logo se ajustan a esa altura y el logotipo se
+           topa a 26px de alto para que ninguna burbuja se vea enorme. */
         .property-bubble.has-logo {
-            padding: 12px 18px;
+            padding: 0 18px;
+        }
+        .property-bubble.has-logo img {
+            max-height: 26px;
+            max-width: 150px;
+            object-fit: contain;
         }
 
         /* Burbujas con el nombre escrito en Merriweather (Viadora): mismo
@@ -2466,7 +2474,7 @@
             if (!el) return;
             const info = (!isGroupMode && currentHotelSlug) ? GROUP_CROSSLINKS[currentHotelSlug] : null;
             if (!info) { el.style.display = 'none'; return; }
-            el.innerHTML = `¿Desea incluir otra propiedad de ${info.grupo}? <a href="?hotel=${info.slug}">Haga clic aquí</a>`;
+            el.innerHTML = `¿Desea sumar otra propiedad de <em>${info.grupo}</em>? <a href="?hotel=${info.slug}">Haga clic aquí</a>`;
             el.style.display = 'block';
         }
 
