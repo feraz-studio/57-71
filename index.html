@@ -1264,16 +1264,26 @@
             font-weight: 500;
             font-size: 13px;
         }
+        /* El tache hereda el tono del perímetro de su tarjeta
+           (--combo-accent) para que se encuentre fácil. */
         .combo-remove {
             flex-shrink: 0;
-            background: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--combo-accent, #B71C1C);
             border: none;
             font-family: 'HK Grotesk', sans-serif;
-            font-size: 18px;
+            font-size: 22px;
+            font-weight: 700;
             line-height: 1;
-            color: #999;
+            color: #FFF;
             cursor: pointer;
-            padding: 4px 0 4px 8px;
+            padding: 0;
+            margin-left: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         .add-combo-btn {
             width: 100%;
