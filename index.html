@@ -1914,6 +1914,7 @@
 
                 if (hotelInfo.esGrupo) {
                     isGroupMode = true;
+                    updateSliderCaption();
                     groupBubblesWrapper.style.display = 'flex';
                     
                     if (hotelInfo.fullWidthBubbles) {
@@ -2019,6 +2020,7 @@
 
             const propImage = resolveImage(propObj.image);
             showSlideImage(propImage);
+            updateSliderCaption();
 
             renderModalidadUI();
             calculateOrder();
