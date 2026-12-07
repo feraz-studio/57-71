@@ -1264,26 +1264,45 @@
             font-weight: 500;
             font-size: 13px;
         }
-        /* El tache hereda el tono del perímetro de su tarjeta
-           (--combo-accent) para que se encuentre fácil. */
+        /* El tache va sin relleno ni círculo: solo la "×" en el tono
+           del perímetro de su tarjeta (--combo-accent), en un área de
+           36px para que se encuentre y se toque fácil, opacidad 100%. */
         .combo-remove {
             flex-shrink: 0;
             width: 36px;
             height: 36px;
-            border-radius: 50%;
-            background: var(--combo-accent, #B71C1C);
+            background: none;
             border: none;
             font-family: 'HK Grotesk', sans-serif;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 700;
             line-height: 1;
-            color: #FFF;
+            color: var(--combo-accent, #B71C1C);
+            opacity: 1;
             cursor: pointer;
             padding: 0;
-            margin-left: 10px;
+            margin-left: 6px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+        }
+
+        /* Entrada y salida de cada combinación con dissolve (fundido
+           de opacidad), nada de cortes secos. La clase combo-enter se
+           pone solo en la combinación recién agregada; combo-exit se
+           pone en la que se está quitando antes de re-renderizar. */
+        @keyframes comboDissolveIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .combo-row {
+            transition: opacity 0.32s ease;
+        }
+        .combo-row.combo-enter {
+            animation: comboDissolveIn 0.45s ease both;
+        }
+        .combo-row.combo-exit {
+            opacity: 0;
         }
         .add-combo-btn {
             width: 100%;
@@ -1878,7 +1897,7 @@
                     { id: "viadora-isabella", name: "Isabella", type: "text", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/isabella.webp" }
                 ]
             },
-            "hamak": {
+            "hamak-hotels": {
                 nombre: "Hamak Hotels",
                 esGrupo: true,
                 fullWidthBubbles: false,
@@ -2235,6 +2254,11 @@
            Se repiten en ciclo si hay más combinaciones que tonos. */
         const COMBO_ACCENTS = ["#7B1E2B", "#BC5837", "#96741A", "#6F4E37", "#9C3D2E", "#8C5A2B"];
 
+        /* Se activa en addCombo() para que solo la combinación nueva
+           entre con dissolve; los re-render por otros motivos no
+           vuelven a animar las tarjetas que ya estaban. */
+        let comboEnterPending = false;
+
         function renderCombos() {
             const st = getOrderState();
             combosContainer.innerHTML = '';
@@ -2242,6 +2266,10 @@
             st.turndownCombos.forEach((combo, i) => {
                 const row = document.createElement('div');
                 row.className = 'combo-row';
+                if (comboEnterPending && i === st.turndownCombos.length - 1) {
+                    row.classList.add('combo-enter');
+                    comboEnterPending = false;
+                }
                 row.style.setProperty('--combo-accent', COMBO_ACCENTS[i % COMBO_ACCENTS.length]);
 
                 const p1Options = Object.entries(PIECES).map(([key, p]) =>
@@ -2279,10 +2307,17 @@
             });
             combosContainer.querySelectorAll('.combo-remove').forEach((btn) => {
                 btn.addEventListener('click', () => {
-                    const st2 = getOrderState();
-                    st2.turndownCombos.splice(parseInt(btn.dataset.combo), 1);
-                    renderCombos();
-                    calculateOrder();
+                    /* Primero se disuelve la tarjeta y ya que se
+                       desvaneció se quita del estado y se re-renderiza. */
+                    const rowEl = btn.closest('.combo-row');
+                    if (rowEl) rowEl.classList.add('combo-exit');
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        const st2 = getOrderState();
+                        st2.turndownCombos.splice(parseInt(btn.dataset.combo), 1);
+                        renderCombos();
+                        calculateOrder();
+                    }, 330);
                 });
             });
         }
@@ -2290,6 +2325,7 @@
         function addCombo() {
             const st = getOrderState();
             st.turndownCombos.push({ p1: "raiz", p2: "bosque", qty: "" });
+            comboEnterPending = true;
             renderCombos();
             calculateOrder();
         }
@@ -2540,8 +2576,8 @@
         const GROUP_CROSSLINKS = {
             "casa-bosques": { grupo: "Vida Lenta", slug: "vida-lenta" },
             "hotel-oculto": { grupo: "Vida Lenta", slug: "vida-lenta" },
-            "casona": { grupo: "Hamak Hotels", slug: "hamak" },
-            "sara-y-julieta": { grupo: "Hamak Hotels", slug: "hamak" },
+            "casona": { grupo: "Hamak Hotels", slug: "hamak-hotels" },
+            "sara-y-julieta": { grupo: "Hamak Hotels", slug: "hamak-hotels" },
             "orchid-house": { grupo: "Orchid House Hotels", slug: "orchid-house-hotels" },
             "volga": { grupo: "Namron Hospitality", slug: "namron" },
             "el-cortes": { grupo: "Namron Hospitality", slug: "namron" },
