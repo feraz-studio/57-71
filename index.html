@@ -127,7 +127,13 @@
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
             padding-bottom: 60px;
-            transition: background-color 0.8s ease, background-image 0.8s ease;
+            transition: background-color 0.8s ease, background-image 0.8s ease, opacity 0.32s ease;
+        }
+
+        /* Fundido de página al pasar de un hotel a su grupo sin
+           recargar (ver switchToGroup). */
+        body.page-fade {
+            opacity: 0;
         }
 
         body.confirmed {
@@ -2573,15 +2579,18 @@
         // Enlace al grupo bajo "Configuración de Pedido": las páginas
         // individuales que pertenecen a un grupo invitan a pedir también
         // para las demás propiedades del grupo.
+        // El campo "propiedad" dice qué burbuja del grupo corresponde a
+        // la página individual, para abrir el grupo con esa propiedad
+        // seleccionada y su pedido ya capturado.
         const GROUP_CROSSLINKS = {
-            "casa-bosques": { grupo: "Vida Lenta", slug: "vida-lenta" },
-            "hotel-oculto": { grupo: "Vida Lenta", slug: "vida-lenta" },
-            "casona": { grupo: "Hamak Hotels", slug: "hamak-hotels" },
-            "sara-y-julieta": { grupo: "Hamak Hotels", slug: "hamak-hotels" },
-            "orchid-house": { grupo: "Orchid House Hotels", slug: "orchid-house-hotels" },
-            "volga": { grupo: "Namron Hospitality", slug: "namron" },
-            "el-cortes": { grupo: "Namron Hospitality", slug: "namron" },
-            "casa-ofelia": { grupo: "Mr. W", slug: "mr-w" }
+            "casa-bosques": { grupo: "Vida Lenta", slug: "vida-lenta", propiedad: "vl-pension" },
+            "hotel-oculto": { grupo: "Vida Lenta", slug: "vida-lenta", propiedad: "vl-oculto" },
+            "casona": { grupo: "Hamak Hotels", slug: "hamak-hotels", propiedad: "hamak-casona" },
+            "sara-y-julieta": { grupo: "Hamak Hotels", slug: "hamak-hotels", propiedad: "hamak-sara-y-julieta" },
+            "orchid-house": { grupo: "Orchid House Hotels", slug: "orchid-house-hotels", propiedad: "oh-polanco" },
+            "volga": { grupo: "Namron Hospitality", slug: "namron", propiedad: "namron-volga" },
+            "el-cortes": { grupo: "Namron Hospitality", slug: "namron", propiedad: "namron-el-cortes" },
+            "casa-ofelia": { grupo: "Mr. W", slug: "mr-w", propiedad: "mrw-casa-ofelia" }
         };
         function setupGroupCrosslink() {
             const el = document.getElementById('groupCrosslink');
@@ -2590,7 +2599,102 @@
             if (!info) { el.style.display = 'none'; return; }
             el.innerHTML = `¿Desea sumar otra propiedad de <em>${info.grupo}</em>? <a href="?hotel=${info.slug}">Haga clic aquí</a>`;
             el.style.display = 'block';
+            /* El clic no recarga la página: cambia al grupo con un
+               crossfade y sin mover al usuario de su posición, para no
+               alejarlo de su pedido. El href queda como respaldo. */
+            const link = el.querySelector('a');
+            if (link) {
+                link.addEventListener('click', (ev) => {
+                    ev.preventDefault();
+                    switchToGroup(info.slug, info.propiedad || null);
+                });
+            }
         }
+
+        /* Pasa de la página individual a la de su grupo SIN recargar:
+           fundido de salida, cambio de modo (logo, burbujas, estados) y
+           fundido de entrada, compensando el scroll para que el título
+           "Configuración de Pedido" quede en el mismo punto de la
+           pantalla. La propiedad de origen queda seleccionada y su
+           pedido ya capturado se conserva; la fecha y los datos de
+           contacto también, porque la página nunca se recarga. */
+        function switchToGroup(groupSlug, propiedadId) {
+            const hotelInfo = hotelesData[groupSlug];
+            if (!hotelInfo || !hotelInfo.esGrupo || isGroupMode) return;
+
+            const titleEl = document.querySelector('.section-title');
+            const titleTop = titleEl ? titleEl.getBoundingClientRect().top : 0;
+
+            document.body.classList.add('page-fade');
+            setTimeout(() => {
+                if (sliderLoop) { clearInterval(sliderLoop); sliderLoop = null; }
+
+                currentHotelSlug = groupSlug;
+                activeHotelData = hotelInfo;
+                isGroupMode = true;
+                updateSliderCaption();
+
+                const logoSlot = document.querySelector('.hotel-brand-slot img');
+                if (logoSlot) {
+                    logoSlot.src = hotelInfo.logo;
+                    logoSlot.alt = hotelInfo.nombre;
+                    const scale = hotelInfo.logoScale || 1.0;
+                    logoSlot.style.height = `${28 * scale}px`;
+                    logoSlot.style.width = 'auto';
+                }
+
+                groupBubblesWrapper.style.display = 'flex';
+                if (hotelInfo.fullWidthBubbles) groupBubblesWrapper.classList.add('full-width');
+                else groupBubblesWrapper.classList.remove('full-width');
+                groupBubblesWrapper.innerHTML = '';
+
+                let selectedId = null;
+                hotelInfo.propiedades.forEach((p) => {
+                    if (p.id === propiedadId) {
+                        groupOrderData[p.id] = Object.assign(orderState, { name: p.name, slug: p.id });
+                        selectedId = p.id;
+                    } else {
+                        groupOrderData[p.id] = Object.assign(newOrderState(), { name: p.name, slug: p.id });
+                    }
+
+                    const bubble = document.createElement('div');
+                    bubble.className = 'property-bubble';
+                    bubble.dataset.id = p.id;
+
+                    if (p.type === "text") {
+                        bubble.innerText = p.name;
+                        if (hotelInfo.bubbleFont === "merriweather") bubble.classList.add('font-merriweather');
+                        else if (hotelInfo.bubbleFont === "cormorant") bubble.classList.add('font-cormorant');
+                    } else if (p.type === "logo") {
+                        const scale = p.logoScale || 1.0;
+                        bubble.classList.add('has-logo');
+                        bubble.innerHTML = `<img src="${p.logoUrl}" alt="${p.name}" style="height:${20 * scale}px; width:auto; object-fit:contain;" decoding="async">`;
+                        bubble.querySelector('img').onerror = () => { bubble.classList.remove('has-logo'); bubble.textContent = p.name; };
+                    }
+
+                    bubble.onclick = () => selectGroupProperty(p.id);
+                    groupBubblesWrapper.appendChild(bubble);
+                });
+
+                preloadImages(hotelInfo.propiedades.map((p) => resolveImage(p.image)));
+                if (!selectedId && hotelInfo.propiedades.length > 0) selectedId = hotelInfo.propiedades[0].id;
+                if (selectedId) selectGroupProperty(selectedId);
+                initDragToScroll(groupBubblesWrapper);
+                setupGroupCrosslink();
+
+                history.pushState({ grupo: groupSlug }, '', '?hotel=' + groupSlug);
+
+                if (titleEl) {
+                    const delta = titleEl.getBoundingClientRect().top - titleTop;
+                    if (delta) window.scrollBy(0, delta);
+                }
+                document.body.classList.remove('page-fade');
+            }, 340);
+        }
+
+        /* Si el usuario regresa con el botón de atrás tras el cambio
+           al grupo, se recarga la página individual original. */
+        window.addEventListener('popstate', () => { location.reload(); });
 
         // Leyenda del slider: la foto de 4 piezas (base larga) es "Check-in" y
         // la de 2 piezas (base corta) es "Turndown Service". En modo grupo la
