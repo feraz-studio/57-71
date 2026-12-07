@@ -1290,6 +1290,7 @@
             gap: 12px;
         }
         .piece-card {
+            position: relative;
             background: rgba(255, 255, 255, 0.35);
             border: 1px solid rgba(255, 255, 255, 0.5);
             border-radius: 20px;
@@ -1319,6 +1320,47 @@
             font-size: 12px;
             color: var(--text-secondary);
             line-height: 1.5;
+        }
+
+        /* ---- Botón y vista de ingredientes y alérgenos ----
+           Al activarse, cada tarjeta se disuelve a un fondo gris muy
+           claro con sus ingredientes en negro, sin cambiar de lugar
+           ni de forma; el botón cambia a "Volver" y revierte. */
+        .ingredients-toggle {
+            display: inline-block;
+            background: none;
+            border: none;
+            padding: 0;
+            margin-bottom: 14px;
+            font-family: 'HK Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--text-primary);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .piece-ingredients {
+            position: absolute;
+            inset: 0;
+            background: #F4F4F2;
+            color: #1A1A1A;
+            padding: 16px 14px;
+            font-family: 'HK Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 11.5px;
+            line-height: 1.5;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease;
+            overflow-y: auto;
+        }
+        .piece-ingredients .contiene {
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        .amenity-details.show-ingredients .piece-ingredients {
+            opacity: 1;
+            pointer-events: auto;
         }
 
         /* ---- Espacio reservado para el icono de la base (ondas) ---- */
@@ -1495,6 +1537,8 @@
                     <div class="amenity-details">
                         <div class="info-title" style="font-size: 13px; margin-bottom: 16px;">Las 4 piezas de la colección</div>
 
+                        <button type="button" class="ingredients-toggle" id="ingredientsToggle" aria-expanded="false" onclick="toggleIngredients()">Ingredientes y Alérgenos</button>
+
                         <div class="pieces-grid">
                             <div class="piece-card">
                                 <!-- IMAGEN 2a — RAÍZ: foto del bite Raíz. Para cambiarla, edita el campo "image" de raiz en PIECES (JavaScript, sección IMÁGENES 2a–2d). -->
@@ -1503,6 +1547,7 @@
                                     <div class="piece-card-name">Raíz</div>
                                     <div class="piece-card-ing">Bombón de chocolate 70% cacao<br>Camote, piloncillo</div>
                                 </div>
+                                <div class="piece-ingredients">Chocolate 70% cacao, chocolate blanco (32.5% cacao), camote, piloncillo, manteca de cacao, mantequilla, glucosa, azúcares funcionales, agua, polvo de lustre comestible.<div class="contiene">Contiene: leche, soya (lecitina de soya)</div></div>
                             </div>
                             <div class="piece-card">
                                 <!-- IMAGEN 2b — BOSQUE: foto del bite Bosque. Para cambiarla, edita el campo "image" de bosque en PIECES (JavaScript, sección IMÁGENES 2a–2d). -->
@@ -1511,6 +1556,7 @@
                                     <div class="piece-card-name">Bosque</div>
                                     <div class="piece-card-ing">Gianduja<br>Chocolate de leche, piñón amarillo</div>
                                 </div>
+                                <div class="piece-ingredients">Chocolate de leche (28.5% cacao), almendras, piñón amarillo, manteca de cacao, azúcar glass.<div class="contiene">Contiene: almendra, piñón</div></div>
                             </div>
                             <div class="piece-card">
                                 <!-- IMAGEN 2c — COSTRA: foto del bite Costra. Para cambiarla, edita el campo "image" de costra en PIECES (JavaScript, sección IMÁGENES 2a–2d). -->
@@ -1519,6 +1565,7 @@
                                     <div class="piece-card-name">Costra</div>
                                     <div class="piece-card-ing">Toffee<br>Caramelo salado</div>
                                 </div>
+                                <div class="piece-ingredients">Crema, azúcar, mantequilla, jarabe de glucosa, sal en hojuelas, vaina de vainilla, hoja de oro.<div class="contiene">Contiene: leche</div></div>
                             </div>
                             <div class="piece-card">
                                 <!-- IMAGEN 2d — BROTE: foto del bite Brote. Para cambiarla, edita el campo "image" de brote en PIECES (JavaScript, sección IMÁGENES 2a–2d). -->
@@ -1527,6 +1574,7 @@
                                     <div class="piece-card-name">Brote</div>
                                     <div class="piece-card-ing">Sablé<br>Mantequilla, gel de ponche de frutas</div>
                                 </div>
+                                <div class="piece-ingredients">Harina de trigo, mantequilla, azúcar, harina de almendras, huevo, agua, manzana, tamarindo, jamaica, canela, extracto de vainilla.<div class="contiene">Contiene: Trigo (gluten), almendra y leche.</div></div>
                             </div>
                         </div>
 
@@ -1850,8 +1898,8 @@
                     { id: "mrw-casa-ofelia", name: "Casa Ofelia", rooms: 23, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Ofelia.png", logoScale: 0.9, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-ofelia.webp" },
                     { id: "mrw-casa-tenue", name: "Casa Tenue", rooms: 8, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_casa-tenue.png", logoScale: 1.1, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-tenue.webp" },
                     { id: "mrw-el-alfonsa", name: "El Alfonsa", rooms: 13, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Alfonsa.png", logoScale: 0.8, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-alfonsa.webp" },
-                    { id: "mrw-rodona", name: "Rodona", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Rodona.png", logoScale: 0.8, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-rodona.webp" },
-                    { id: "mrw-tonala-127", name: "Tonalá 127", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Tonala127.png", logoScale: 0.8, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-tonala.webp" },
+                    { id: "mrw-rodona", name: "Rodona", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Rodona.png", logoScale: 0.52, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-rodona.webp" },
+                    { id: "mrw-tonala-127", name: "Tonalá 127", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Tonala127.png", logoScale: 0.52, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-tonala.webp" },
                     { id: "mrw-casa-tokio", name: "Casa Tokio", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Tokio.png", logoScale: 0.8, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-tokio.webp" },
                     { id: "mrw-amsterdam-condesa", name: "Amsterdam Condesa", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_AmsterdamCondesa.png", logoScale: 0.8, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/mrw-amsterdam.webp" }
                 ]
@@ -2470,6 +2518,16 @@
         // Leyenda del slider: la foto de 4 piezas (base larga) es "Check-in" y
         // la de 2 piezas (base corta) es "Turndown Service". En modo grupo la
         // foto es del hotel y la leyenda se oculta.
+        /* Muestra u oculta los ingredientes y alérgenos sobre las
+           tarjetas de las piezas; el botón alterna su texto. */
+        function toggleIngredients() {
+            const wrap = document.querySelector('.amenity-details');
+            const btn = document.getElementById('ingredientsToggle');
+            const on = wrap.classList.toggle('show-ingredients');
+            btn.textContent = on ? 'Volver' : 'Ingredientes y Alérgenos';
+            btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        }
+
         function updateSliderCaption() {
             const cap = document.getElementById('sliderCaption');
             if (!cap) return;
