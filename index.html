@@ -34,7 +34,7 @@
          la mono libre más cercana, como aproximación visual. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
     
 <style>
 /* 1. Eliminamos el cursor real en dispositivos señaladores finos */
@@ -1039,6 +1039,35 @@
             padding: 12px 20px;
         }
 
+        /* Burbujas con el nombre escrito en Cormorant (Orchid House Hotels):
+           la fuente es más fina que Merriweather, por eso va a 17px semibold
+           para igualar el peso visual de las demás burbujas de texto. */
+        .property-bubble.font-cormorant {
+            font-family: 'Cormorant', Georgia, serif;
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            padding: 12px 20px;
+        }
+
+        /* Enlace al grupo, bajo "Configuración de Pedido": solo aparece en
+           las páginas individuales que pertenecen a un grupo (ver
+           GROUP_CROSSLINKS en el JavaScript). */
+        .group-crosslink {
+            display: none;
+            font-family: 'HK Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+        .group-crosslink a {
+            color: inherit;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
         .property-bubble img {
             filter: brightness(0) !important;
             opacity: 0.7;
@@ -1506,6 +1535,7 @@
                 </div>
 
                 <div class="section-title">Configuración de Pedido</div>
+                <div class="group-crosslink" id="groupCrosslink"></div>
 
                 <div class="editorial-product-section expanded" id="productSection">
                     <form id="orderForm">
@@ -1759,6 +1789,53 @@
                     { id: "viadora-felix", name: "Félix", type: "text", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/felix.webp" },
                     { id: "viadora-isabella", name: "Isabella", type: "text", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/isabella.webp" }
                 ]
+            },
+            "hamak": {
+                nombre: "Hamak Hotels",
+                esGrupo: true,
+                fullWidthBubbles: false,
+                /* Hamak aún no tiene logotipo de grupo en el repositorio:
+                   mientras tanto se muestra la marca Feraz (logoScale 0.64
+                   ≈ los 18px del respaldo de las páginas individuales). */
+                logo: "https://raw.githubusercontent.com/feraz-studio/57-71/main/Feraz_Forest.svg",
+                logoScale: 0.64,
+                /* Las fotos de las propiedades quedan en "placeholder"
+                   hasta que Fernando mande las fotos reales. */
+                propiedades: [
+                    { id: "hamak-casona", name: "Casona Roma Norte", rooms: 32, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casona.png", logoScale: 2.0, image: "placeholder" },
+                    { id: "hamak-sara-y-julieta", name: "Sara y Julieta", rooms: 23, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Sara%20y%20Julieta.png", logoScale: 0.8, image: "placeholder" }
+                ]
+            },
+            "orchid-house-hotels": {
+                nombre: "Orchid House Hotels",
+                esGrupo: true,
+                fullWidthBubbles: false,
+                /* Los nombres de OH Polanco y OH Coyoacán van escritos en
+                   Cormorant (bubbleFont); Máximo México Hotel usa su
+                   logotipo (sin fondo, en negro) en la burbuja. */
+                bubbleFont: "cormorant",
+                logo: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_OH.png",
+                logoScale: 1.2,
+                propiedades: [
+                    { id: "oh-polanco", name: "OH Polanco", type: "text", image: "placeholder" },
+                    { id: "oh-coyoacan", name: "OH Coyoacán", type: "text", image: "placeholder" },
+                    { id: "oh-maximo", name: "Máximo México Hotel", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Maximo.png", logoScale: 0.8, image: "placeholder" }
+                ]
+            },
+            "namron": {
+                nombre: "Namron",
+                esGrupo: true,
+                fullWidthBubbles: false,
+                /* Namron aún no tiene logotipo de grupo en el repositorio:
+                   se muestra la marca Feraz (ver la nota en Hamak). */
+                logo: "https://raw.githubusercontent.com/feraz-studio/57-71/main/Feraz_Forest.svg",
+                logoScale: 0.64,
+                propiedades: [
+                    { id: "namron-volga", name: "Volga", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Volga.png", logoScale: 0.8, image: "placeholder" },
+                    { id: "namron-el-cortes", name: "El Cortés", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_El%20Cortes.png", logoScale: 1.0, image: "placeholder" },
+                    { id: "namron-alexander", name: "Alexander", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Alexander.png", logoScale: 0.8, image: "placeholder" },
+                    { id: "namron-la-valise", name: "La Valise Mexico City", type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_la-valise.png", logoScale: 2.0, image: "placeholder" }
+                ]
             }
         };
 
@@ -1933,6 +2010,7 @@
                         if (p.type === "text") {
                             bubble.innerText = p.name;
                             if (hotelInfo.bubbleFont === "merriweather") bubble.classList.add('font-merriweather');
+                            else if (hotelInfo.bubbleFont === "cormorant") bubble.classList.add('font-cormorant');
                         } else if (p.type === "logo") {
                             const scale = p.logoScale || 1.0;
                             bubble.classList.add('has-logo');
@@ -1976,6 +2054,7 @@
             renderModalidadUI();
             buildCalendar();
             calculateOrder();
+            setupGroupCrosslink();
         });
 
         function initDragToScroll(slider) {
@@ -2346,6 +2425,27 @@
                 if (dot) dot.remove();
             }
         })();
+
+        // Enlace al grupo bajo "Configuración de Pedido": las páginas
+        // individuales que pertenecen a un grupo invitan a pedir también
+        // para las demás propiedades del grupo.
+        const GROUP_CROSSLINKS = {
+            "casa-bosques": { grupo: "Vida Lenta", slug: "vida-lenta" },
+            "hotel-oculto": { grupo: "Vida Lenta", slug: "vida-lenta" },
+            "casona": { grupo: "Hamak Hotels", slug: "hamak" },
+            "sara-y-julieta": { grupo: "Hamak Hotels", slug: "hamak" },
+            "orchid-house": { grupo: "Orchid House Hotels", slug: "orchid-house-hotels" },
+            "volga": { grupo: "Namron", slug: "namron" },
+            "el-cortes": { grupo: "Namron", slug: "namron" }
+        };
+        function setupGroupCrosslink() {
+            const el = document.getElementById('groupCrosslink');
+            if (!el) return;
+            const info = (!isGroupMode && currentHotelSlug) ? GROUP_CROSSLINKS[currentHotelSlug] : null;
+            if (!info) { el.style.display = 'none'; return; }
+            el.innerHTML = `¿Desea incluir otra propiedad de ${info.grupo}? <a href="?hotel=${info.slug}">Haga clic aquí</a>`;
+            el.style.display = 'block';
+        }
 
         // Leyenda del slider: la foto de 4 piezas (base larga) es "Check-in" y
         // la de 2 piezas (base corta) es "Turndown Service". En modo grupo la
