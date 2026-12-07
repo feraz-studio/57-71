@@ -140,12 +140,13 @@
             /* ============================================================
                IMAGEN 4 — FOTO DE CONFIRMACIÓN (cuando mandan el pedido)
                Al enviar el pedido la página vuelve arriba y el hero se
-               convierte en la pantalla de confirmación. Para ponerle foto,
-               descomenta la línea de abajo y cambia la URL.
-               background-image: url('TU-FOTO-CONFIRMACION.jpg');
-               background-size: cover;
-               background-position: center;
+               convierte en la pantalla de confirmación. La foto es
+               confirmacion.webp (las 4 piezas sobre la base ondas larga).
+               Para cambiarla, sustituye la URL de abajo.
                ============================================================ */
+            background-image: url('https://raw.githubusercontent.com/feraz-studio/57-71/main/confirmacion.webp');
+            background-size: cover;
+            background-position: center;
         }
 
         .page-container {
@@ -214,6 +215,13 @@
             background: rgba(0, 0, 0, 0.15);
             border-radius: 0 0 32px 32px;
             z-index: 1;
+        }
+
+        /* En la confirmación el hero lleva la foto de las piezas, que es
+           clara: el velo se oscurece para que el texto blanco se lea bien. */
+        body.confirmed .hero-fold::before {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 0 0 24px 24px;
         }
 
         .hero-content {
@@ -393,6 +401,9 @@
             object-fit: contain;
             display: block;
             margin: 0 auto;
+            /* Todos los logotipos se pintan en negro puro, sean del
+               color que sean en su archivo original. */
+            filter: brightness(0);
         }
 
         .section-title {
@@ -1384,7 +1395,8 @@
      MAPA DE IMÁGENES — COLECCIÓN BARBECHO
      Todas las fotos pendientes están marcadas en el código con
      "IMAGEN 1" a "IMAGEN 5". Busca ese texto para encontrarlas.
-     Hoy todas muestran el placeholder gris (icono Barbecho).
+     Las fotos 2a-2d y la 4 ya son reales (6 dic 2026); la 1, las
+     3a/3b y la 5 aún muestran el placeholder gris (icono Barbecho).
 
      IMAGEN 1   — HERO: foto principal de la colección.
                   Va como fondo en .hero-fold (CSS, sección IMAGEN 1).
@@ -1398,7 +1410,7 @@
      IMAGEN 3b  — SLIDER, foto 2 (rota con la 3a cada 4.5 s).
                   En modo grupo el slider muestra la foto del hotel
                   seleccionado (campo "image" de cada propiedad en
-                  hotelesData; Viadora aún tiene "placeholder").
+                  hotelesData).
                   Las fotos de la colección se cambian en el JavaScript,
                   sección IMÁGENES 3a y 3b (mainImage.src / altImage.src).
      IMAGEN 4   — FOTO DE CONFIRMACIÓN: se ve al mandar el pedido.
@@ -1628,51 +1640,56 @@
     </div>
 
     <script>
+        /* LOGOTIPOS: todos se pintan en negro puro desde el CSS
+           (.hotel-brand-slot img) y cada logoScale está calculado para
+           que la tinta de cada logo se vea con el mismo peso visual que
+           la de Viadora (~106x57 px), según su proporción y los márgenes
+           transparentes de su archivo. */
         const hotelesData = {
-            "casa-polanco": { "nombre": "Casa Polanco", "habitaciones": 19, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_CasaPolanco.png", "logoScale": 1.0 },
-            "octavia-casa": { "nombre": "Octavia Casa", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_OctaviaCasa.png", "logoScale": 1.0 },
-            "the-alest": { "nombre": "The Alest", "habitaciones": 19, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_thealest.png", "logoScale": 2.4 },
-            "uma-casa": { "nombre": "Uma Casa", "habitaciones": 9, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Uma.png", "logoScale": 1.0 },
-            "wild-oscar": { "nombre": "The Wild Oscar", "habitaciones": 9, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_wildoscar.png", "logoScale": 1.0 },
-            "orchid-house": { "nombre": "Orchid House", "habitaciones": 13, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_OH.png", "logoScale": 1.0 },
-            "kimpton-virgilio": { "nombre": "Kimpton Virgilio", "habitaciones": 48, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Kimpton.png", "logoScale": 1.0 },
-            "kimpton-castelar": { "nombre": "Kimpton El Castelar", "habitaciones": 34, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Kimpton.png", "logoScale": 1.0 },
-            "casa-levora": { "nombre": "Casa Lévora", "habitaciones": 9, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Levora.png", "logoScale": 1.0 },
-            "casa-cuenca": { "nombre": "Casa Cuenca", "habitaciones": 10, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Cuenca.png", "logoScale": 1.0 },
-            "el-alfonsa": { "nombre": "El Alfonsa", "habitaciones": 13, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Alfonsa.png", "logoScale": 1.0 },
-            "casa-luciana": { "nombre": "Casa Luciana", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Luciana.png", "logoScale": 1.0 },
-            "the-amsterdam": { "nombre": "The Amsterdam", "habitaciones": 14, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_The%20Amsterdam.png", "logoScale": 1.0 },
-            "casa-mali": { "nombre": "Casa Malí", "habitaciones": 20, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Mali.png", "logoScale": 1.0 },
-            "lulu-condesa": { "nombre": "Lulú Condesa", "habitaciones": 16, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_lulu.png", "logoScale": 1.0 },
-            "maison-du-comte": { "nombre": "Maison du Comte", "habitaciones": 6, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo-MDC.png", "logoScale": 1.0 },
-            "el-cortes": { "nombre": "El Cortés", "habitaciones": 15, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_El%20Cortes.png", "logoScale": 1.0 },
-            "casa-talavera": { "nombre": "Casa Talavera", "habitaciones": 13, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Talavera.png", "logoScale": 1.0 },
-            "nima": { "nombre": "Nima Local House", "habitaciones": 4, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Nima.png", "logoScale": 1.0 },
-            "brick": { "nombre": "Brick", "habitaciones": 17, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_brick.png", "logoScale": 1.0 },
-            "casa-margarita": { "nombre": "Casa Margarita", "habitaciones": 4, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Margarita.png", "logoScale": 1.0 },
-            "casa-tenue": { "nombre": "Casa Tenue", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_casa-tenue.png", "logoScale": 1.4 },
+            "casa-polanco": { "nombre": "Casa Polanco", "habitaciones": 19, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_CasaPolanco.png", "logoScale": 1.2 },
+            "octavia-casa": { "nombre": "Octavia Casa", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_OctaviaCasa.png", "logoScale": 1.2 },
+            "the-alest": { "nombre": "The Alest", "habitaciones": 19, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_thealest.png", "logoScale": 1.7 },
+            "uma-casa": { "nombre": "Uma Casa", "habitaciones": 9, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Uma.png", "logoScale": 1.2 },
+            "wild-oscar": { "nombre": "The Wild Oscar", "habitaciones": 9, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_wildoscar.png", "logoScale": 1.2 },
+            "orchid-house": { "nombre": "Orchid House", "habitaciones": 13, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_OH.png", "logoScale": 1.2 },
+            "kimpton-virgilio": { "nombre": "Kimpton Virgilio", "habitaciones": 48, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Kimpton.png", "logoScale": 1.2 },
+            "kimpton-castelar": { "nombre": "Kimpton El Castelar", "habitaciones": 34, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Kimpton.png", "logoScale": 1.2 },
+            "casa-levora": { "nombre": "Casa Lévora", "habitaciones": 9, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_levora.png", "logoScale": 1.7 },
+            "casa-cuenca": { "nombre": "Casa Cuenca", "habitaciones": 10, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Cuenca.png", "logoScale": 1.2 },
+            "el-alfonsa": { "nombre": "El Alfonsa", "habitaciones": 13, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Alfonsa.png", "logoScale": 1.2 },
+            "casa-luciana": { "nombre": "Casa Luciana", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Luciana.png", "logoScale": 1.2 },
+            "the-amsterdam": { "nombre": "The Amsterdam", "habitaciones": 14, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_The%20Amsterdam.png", "logoScale": 1.2 },
+            "casa-mali": { "nombre": "Casa Malí", "habitaciones": 20, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Mali.png", "logoScale": 1.2 },
+            "lulu-condesa": { "nombre": "Lulú Condesa", "habitaciones": 16, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_lulu.png", "logoScale": 1.2 },
+            "maison-du-comte": { "nombre": "Maison du Comte", "habitaciones": 6, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo-MDC.png", "logoScale": 1.2 },
+            "el-cortes": { "nombre": "El Cortés", "habitaciones": 15, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_El%20Cortes.png", "logoScale": 1.2 },
+            "casa-talavera": { "nombre": "Casa Talavera", "habitaciones": 13, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Casa%20Talavera.png", "logoScale": 1.2 },
+            "nima": { "nombre": "Nima Local House", "habitaciones": 4, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Nima.png", "logoScale": 1.2 },
+            "brick": { "nombre": "Brick", "habitaciones": 17, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_brick.png", "logoScale": 1.7 },
+            "casa-margarita": { "nombre": "Casa Margarita", "habitaciones": 4, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Margarita.png", "logoScale": 1.2 },
+            "casa-tenue": { "nombre": "Casa Tenue", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_casa-tenue.png", "logoScale": 3.3 },
             "las-alcobas": { "nombre": "Las Alcobas", "habitaciones": 35, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_las-alcobas.png", "logoScale": 1.7 },
             "casa-ofelia": { "nombre": "Casa Ofelia Polanco", "habitaciones": 23, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Ofelia.png", "logoScale": 1.0 },
-            "lamartine": { "nombre": "Lamartine", "habitaciones": 10, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_lamartine1.png", "logoScale": 1.5 },
-            "pug-seal": { "nombre": "Pug Seal", "habitaciones": 46, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_pug-seal.png", "logoScale": 1.4 },
-            "casa-izel": { "nombre": "Casa Izel", "habitaciones": 25, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_CasaIzel.png", "logoScale": 1.8 },
-            "campos-polanco": { "nombre": "Campos Polanco", "habitaciones": 12, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo-campos-polanco.png", "logoScale": 1.8 },
-            "casa-izeba": { "nombre": "Casa Izeba", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_casa-izeba.png", "logoScale": 1.5 },
-            "xoma": { "nombre": "Xoma", "habitaciones": 18, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_xoma1.png", "logoScale": 1.3 },
-            "hotel-habita": { "nombre": "Hotel Habita", "habitaciones": 36, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Hotel-Habita.png", "logoScale": 1.9 },
-            "la-valise": { "nombre": "La Valise", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_la-valise.png", "logoScale": 1.4 },
-            "colima-71": { "nombre": "Colima 71", "habitaciones": 16, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_c71.png", "logoScale": 2.0 },
-            "maison-celeste": { "nombre": "Maison Celeste x Lezard", "habitaciones": 13, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Maison%20Celeste.png", "logoScale": 1.0 },
-            "roso-gh": { "nombre": "Roso Guest House", "habitaciones": 10, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Roso.png", "logoScale": 1.0 },
-            "ignacia": { "nombre": "Ignacia Guest House", "habitaciones": 9, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_ignacia.png","brightness": 0, "logoScale": 3.0 },
-            "hoteldama": { "nombre": "Hotel Dama", "habitaciones": 17, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Dama.png", "logoScale": 1.4 },
-            "hotel-parian": { "nombre": "Parián", "habitaciones": 19, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-parian.png","brightness": 0, "logoScale": 2.5 },
+            "lamartine": { "nombre": "Lamartine", "habitaciones": 10, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_lamartine1.png", "logoScale": 1.7 },
+            "pug-seal": { "nombre": "Pug Seal", "habitaciones": 46, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_pug-seal.png", "logoScale": 2.2 },
+            "casa-izel": { "nombre": "Casa Izel", "habitaciones": 25, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_CasaIzel.png", "logoScale": 2.3 },
+            "campos-polanco": { "nombre": "Campos Polanco", "habitaciones": 12, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo-campos-polanco.png", "logoScale": 1.9 },
+            "casa-izeba": { "nombre": "Casa Izeba", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_casa-izeba.png", "logoScale": 1.6 },
+            "xoma": { "nombre": "Xoma", "habitaciones": 18, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_xoma1.png", "logoScale": 1.7 },
+            "hotel-habita": { "nombre": "Hotel Habita", "habitaciones": 36, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Hotel-Habita.png", "logoScale": 1.5 },
+            "la-valise": { "nombre": "La Valise", "habitaciones": 8, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_la-valise.png", "logoScale": 1.6 },
+            "colima-71": { "nombre": "Colima 71", "habitaciones": 16, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_c71.png", "logoScale": 1.7 },
+            "maison-celeste": { "nombre": "Maison Celeste x Lezard", "habitaciones": 13, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Maison%20Celeste.png", "logoScale": 1.2 },
+            "roso-gh": { "nombre": "Roso Guest House", "habitaciones": 10, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Roso.png", "logoScale": 1.2 },
+            "ignacia": { "nombre": "Ignacia Guest House", "habitaciones": 9, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_ignacia.png","brightness": 0, "logoScale": 1.7 },
+            "hoteldama": { "nombre": "Hotel Dama", "habitaciones": 17, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Dama.png", "logoScale": 2.8 },
+            "hotel-parian": { "nombre": "Parián", "habitaciones": 19, "logo": "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-parian.png","brightness": 0, "logoScale": 1.6 },
             "onto": {
                 nombre: "ONTO",
                 esGrupo: true,
                 fullWidthBubbles: true,
                 logo: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_onto.png",
-                logoScale: 1.4,
+                logoScale: 2.9,
                 propiedades: [
                     { id: "onto-ao", name: "Álvaro Obregón", rooms: 59, type: "text", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/alvaro-obregon.webp" },
                     { id: "onto-tonala", name: "Tonalá", rooms: 44, type: "text", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/tonala.webp" },
@@ -1686,11 +1703,11 @@
                 logo: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Vida-lenta.png",
                 logoScale: 1.0,
                 propiedades: [
-                    { id: "vl-parian", name: "Hotel Parián", rooms: 19, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-parian.png", logoScale: 1.4, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/parian.webp" },
+                    { id: "vl-parian", name: "Hotel Parián", rooms: 19, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-parian.png", logoScale: 1.6, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/parian.webp" },
                     { id: "vl-dama", name: "Hotel Dama", rooms: 17, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Dama.png", logoScale: 1.4, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/dama.webp" },
-                    { id: "vl-oculto", name: "Hotel Oculto", rooms: 21, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-oculto.png", logoScale: 1.2, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/hotel-oculto.webp" },
-                    { id: "vl-pension", name: "Casa Bosques Pensión", rooms: 10, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Pension.png", logoScale: 1.1, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/casa-bosques.webp" },
-                    { id: "vl-levora", name: "Casa Lévora", rooms: 9, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_levora.png", logoScale: 1.2, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/levora.webp" }
+                    { id: "vl-oculto", name: "Hotel Oculto", rooms: 21, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_hotel-oculto.png", logoScale: 0.9, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/hotel-oculto.webp" },
+                    { id: "vl-pension", name: "Casa Bosques Pensión", rooms: 10, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/Logo_Pension.png", logoScale: 1.5, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/casa-bosques.webp" },
+                    { id: "vl-levora", name: "Casa Lévora", rooms: 9, type: "logo", logoUrl: "https://raw.githubusercontent.com/feraz-studio/logos-hoteles/main/logo_levora.png", logoScale: 0.8, image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/levora.webp" }
                 ]
             },
             "viadora": {
@@ -1705,8 +1722,8 @@
                 /* FOTOS DE LAS PROPIEDADES (slider en modo grupo): cada propiedad
                    muestra su foto en el slider al seleccionarla (campo "image").
                    Fotos reales de Expedia, convertidas a .webp (1 dic 2026).
-                   Nota: la de Isabella llegó en 228x152 (miniatura) y se ve
-                   suave en el slider; conviene reponerla a tamaño completo. */
+                   La de Isabella se repuso a tamaño completo (1200x800)
+                   el 1 dic 2026. */
                 /* Solo propiedades de CDMX: Mezquite (San Miguel de Allende)
                    se quitó del grupo el 1 dic 2026. */
                 propiedades: [
@@ -1722,7 +1739,7 @@
         };
 
         /* Imagen placeholder (icono Barbecho en gris) para las fotos pendientes.
-           Se usa en el slider, en las 4 piezas y en las propiedades del grupo sin foto real.
+           Hoy solo la usa el slider en modo individual (fotos 3a/3b de la colección).
            Es un data URI autocontenido para que el archivo siga siendo de un solo archivo.
            Ver el MAPA DE IMÁGENES al inicio del <body> para la lista completa de fotos. */
         const PLACEHOLDER_IMG = "data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/2Q==";
@@ -1730,16 +1747,16 @@
         /* ============================================================
            IMÁGENES 2a–2d — FOTOS DE LAS 4 PIEZAS DE LA COLECCIÓN
            Cada pieza tiene su propia foto en el campo "image".
-           Hoy todas dicen "placeholder" (icono Barbecho en gris).
+           Fotos reales desde el 6 dic 2026 (raiz/bosque/costra/brote.webp).
            Para poner la foto real, cambia "placeholder" por la URL
            de la imagen, por ejemplo:
            image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/raiz.webp"
            ============================================================ */
         const PIECES = {
-            raiz:   { nombre: "Raíz",   menu: "Raíz (bombón de chocolate 70% cacao, camote y piloncillo)", detalle: "Bombón de chocolate 70% cacao · Camote, piloncillo", image: "placeholder" },
-            bosque: { nombre: "Bosque", menu: "Bosque (gianduja, chocolate de leche y piñón amarillo)", detalle: "Gianduja · Chocolate de leche, piñón amarillo", image: "placeholder" },
-            costra: { nombre: "Costra", menu: "Costra (toffee de caramelo salado)", detalle: "Toffee · Caramelo salado", image: "placeholder" },
-            brote:  { nombre: "Brote",  menu: "Brote (sablé de mantequilla y gel de ponche de frutas)", detalle: "Sablé · Mantequilla, gel de ponche de frutas", image: "placeholder" }
+            raiz:   { nombre: "Raíz",   menu: "Raíz (bombón de chocolate 70% cacao, camote y piloncillo)", detalle: "Bombón de chocolate 70% cacao · Camote, piloncillo", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/raiz.webp" },
+            bosque: { nombre: "Bosque", menu: "Bosque (gianduja, chocolate de leche y piñón amarillo)", detalle: "Gianduja · Chocolate de leche, piñón amarillo", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/bosque.webp" },
+            costra: { nombre: "Costra", menu: "Costra (toffee de caramelo salado)", detalle: "Toffee · Caramelo salado", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/costra.webp" },
+            brote:  { nombre: "Brote",  menu: "Brote (sablé de mantequilla y gel de ponche de frutas)", detalle: "Sablé · Mantequilla, gel de ponche de frutas", image: "https://raw.githubusercontent.com/feraz-studio/57-71/main/brote.webp" }
         };
 
         const MODALIDADES = {
